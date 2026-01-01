@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+
+    <!-- NAVBAR (keep or replace with your own) -->
+    <!-- <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+    </nav> -->
+
+    <header class="header">
+        <a href="index.html" class="logo">
+          Jackson <span>Family</span>
+      </a>
+        
+        <i class="bx bx-menu" id="menu-icon"></i>
+    
+        
+        <nav class="navbar">
+          <a href="index.html">Home</a>
+          <a href="jacksons.html">About</a>
+          <a href="blog.html">Blogs</a>
+          <a href=".html">Photos</a>
+          <a href="chat.html">Chat</a>
+      </nav>
+    </header>
+  
+
+    <!-- Background overlay -->
+    <div class="bg-overlay"></div>
+
+    <h1>Jackson Photo Gallery</h1>
+    <!-- UPLOAD FORM CONTAINER -->
+    <div class="upload-container">
+        
+        <h3>Add an Image of Albert & Ada's Children</h3>
+
+        <input type="text" id="nameInput" placeholder="Your Name">
+
+        <textarea id="descriptionInput" placeholder="Image description"></textarea>
+
+        <input type="file" id="imageInput">
+
+        <button id="uploadBtn">Upload Image</button>
+    </div>
+
+    <!-- GALLERY TITLE -->
+    <h2 class="gallery-title">Gallery</h2>
+
+    <!-- GALLERY CONTAINER -->
+    <div class="gallery-container" id="gallery"></div>
+
+    <!-- IMAGE MODAL -->
+    <div id="imageModal" class="image-modal">
+        <span id="closeModal">&times;</span>
+        <img id="modalImg">
+    </div>
+
+    <!-- SCRIPT (DEFER IS IMPORTANT) -->
+    <script src="js/gallery.js" defer></script>
+</body>
+</html>
