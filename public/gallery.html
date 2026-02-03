@@ -4,61 +4,76 @@
     <meta charset="UTF-8">
     <title>Photo Gallery</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 
-    <!-- NAVBAR (keep or replace with your own) -->
-    <!-- <nav class="navbar">
-        <a href="index.html">Home</a>
-        <a href="gallery.html">Gallery</a>
-    </nav> -->
-
+    <!-- HEADER / NAV -->
     <header class="header">
         <a href="index.html" class="logo">
-          Jackson <span>Family</span>
-      </a>
-        
+            Jackson <span>Family</span>
+        </a>
+
         <i class="bx bx-menu" id="menu-icon"></i>
-    
-        
+
         <nav class="navbar">
-          <a href="index.html">Home</a>
-          <a href="jacksons.html">About</a>
-          <a href="blog.html">Blogs</a>
-          <a href=".html">Photos</a>
-          <a href="chat.html">Chat</a>
-      </nav>
+            <a href="index.html">Home</a>
+            <a href="jacksons.html">About</a>
+            <a href="blog.html">Blogs</a>
+            <a href="gallery.html">Photos</a>
+            <a href="chat.html">Chat</a>
+        </nav>
     </header>
-  
 
     <!-- Background overlay -->
     <div class="bg-overlay"></div>
 
     <h1>Jackson Photo Gallery</h1>
-    <!-- UPLOAD FORM CONTAINER -->
+
+    <!-- ✅ UPLOAD FORM (FIXED) -->
     <div class="upload-container">
-        
         <h3>Add an Image of Albert & Ada's Children</h3>
 
-        <input type="text" id="nameInput" placeholder="Your Name">
+        <form id="uploadForm" enctype="multipart/form-data">
 
-        <textarea id="descriptionInput" placeholder="Image description"></textarea>
+            <input
+                type="text"
+                id="nameInput"
+                name="name"
+                placeholder="Your Name"
+            >
 
-        <input type="file" id="imageInput">
+            <textarea
+                id="descriptionInput"
+                name="description"
+                placeholder="Image description"
+            ></textarea>
 
-        <button id="uploadBtn">Upload Image</button>
+            <!-- 🔥 CRITICAL FIX -->
+            <input
+                type="file"
+                id="imageInput"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <button type="submit" id="uploadBtn">
+                Upload Image
+            </button>
+
+        </form>
     </div>
 
+    <!-- Upload progress -->
     <div id="progressContainer">
         <div id="progressBar"></div>
-      </div>
+    </div>
 
-    <!-- GALLERY TITLE -->
+    <!-- GALLERY -->
     <h2 class="gallery-title">Gallery</h2>
-
-    <!-- GALLERY CONTAINER -->
     <div class="gallery-container" id="gallery"></div>
 
     <!-- IMAGE MODAL -->
@@ -67,7 +82,7 @@
         <img id="modalImg">
     </div>
 
-    <!-- SCRIPT (DEFER IS IMPORTANT) -->
+    <!-- SCRIPT -->
     <script src="js/gallery.js" defer></script>
 </body>
 </html>

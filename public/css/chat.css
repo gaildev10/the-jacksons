@@ -1,181 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Fascinate&display=swap');
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 20px;
-    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(../images/chat.png);
-    /* background-image: url(family.png); */
-    /* background: rgba(0,0,0,0.5); */
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    
-  }
+  /* background: url("../images/chat.png") center / cover fixed no-repeat; */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+  url("../images/chat.png") center / cover fixed no-repeat;;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
 
-  @import url('https://fonts.googleapis.com/css2?family=Festive&display=swap');
+  /* ✅ BACKGROUND IMAGE */
+  
+  /* background-image: url("../cam_background.png"); */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+  url("../images/chat.png") center / cover fixed no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --bg-color: #080808;
+  --second-bg-color: #101010;
+  --text-color: white;
+  --main-color: #ea580c;
+}
+
+
+/* -------- */
+
+.header {
+
+position: fixed;
+width: 100%;
+top: 0;
+left: 0;
+padding: 4rem 15%;
+/* background: rgba(0,0,0,0.3); */
+background: black;
+backdrop-filter: blue(10px);
+display: flex;
+justify-content: space-around;
+align-items: center;
+padding: 0 20px;
+z-index: 1000;
+}
 
 
 
-  /* Basic Reset */
-  * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    /* Body and Header */
-    body {
-      font-family: 'Arial', sans-serif;
-      background-color: #f4f4f4;
-      color: #333;
-      line-height: 1.6;
-    }
-  
-    :root {
-      --bg-color: #080808;
-      --second-bg-color: #101010;
-      --text-color: white;
-      --main-color: #ea580c;
-  }
-  
-  
-  /* -------- */
-  
-  .header {
+#menu-icon{
+font-size: 3.5rem;
+color: red;
+display: none;
+cursor: pointer;
+}
 
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    padding: 4rem 15%;
-    /* background: rgba(0,0,0,0.3); */
-    background: black;
-    backdrop-filter: blue(10px);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 20px;
-    z-index: 1000;
-    }
-  
-  
-  
-  #menu-icon{
-    font-size: 3.5rem;
-    color: var(--main-color);
-    display: none;
-    }
-    
-    .logo {
-    font-size: 2rem;
-    color: var(--text-color);
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.3s ease-in-out;
-    margin-left: -125px;
-    text-decoration: none;
+.logo {
+font-size: 2rem;
+color: var(--text-color);
+font-weight: 800;
+cursor: pointer;
+transition: 0.3s ease-in-out;
+}
 
-    }
-  
-  .logo:hover {
-      transform: scale(1.1);
-  }
-  
-  span {
-      background: linear-gradient(
-          270deg,
-          #DF8908 10%,
-          #ff1d15 100%
-      );
-      background-clip: text;
-      color: transparent;
-  }
-  
-  
-  
-  .navbar a{
-    font-size: 1.2rem;
-    color: var(--text-color);
-    /* margin-left: 12rem; */
-    margin-left: 20px;
-    font-weight: 500;
-    transition: 0.3s ease-in-out;
-    border-bottom: 3px solid transparent;
-    text-decoration: none;
-    }
-  
-  .navbar a:hover {
-      color: var(--main-color);
-      border-bottom: 3px solid var(--main-color);
-  }
-  
-  .gradient-btn {
-      font-size: 1.8rem;
-      padding: 1rem;
-      border-radius: 3rem;
-      background: linear-gradient(
-          270deg,
-          #DF8908 10%,
-          #ff1d15 100%
-      );
-  
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: 0.3s ease-in-out;
-      color: white;
-      border: none;
-      text-wrap: nowraps;
-  }
-  
-  .gradient-btn:hover {
-      transform: scale(1.05);
-  }
-  /* -------- */
-  
-  
-  
-    
-    header {
-      text-align: center;
-      background-color: #222;
-      color: white;
-      padding: 20px 0;
-     
-    }
-  h1 {
-    margin-top: 100px;
-  }
-  .new-post {
-    max-width: 600px;
-    margin: auto;
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-  }
-  
-  input, textarea, button {
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 8px;
-  }
-  
-  .post {
-    background: white;
-    margin: 15px auto;
-    max-width: 600px;
-    padding: 15px;
-    border-radius: 8px;
-  }
-  
-  .comment {
-    margin-left: 20px;
-    background: #eee;
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 5px;
-  }
-  
-  .small {
-    font-size: 0.8em;
-    color: gray;
-  }
+.logo:hover {
+  transform: scale(1.1);
+}
 
+span {
+  background: linear-gradient(
+      270deg,
+      #DF8908 10%,
+      #ff1d15 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+
+
+.navbar a{
+font-size: 1.2rem;
+color: var(--text-color);
+/* margin-left: 12rem; */
+margin-left: 20px;
+font-weight: 500;
+transition: 0.3s ease-in-out;
+border-bottom: 3px solid transparent;
+}
+
+.navbar a:hover {
+  color: var(--main-color);
+  border-bottom: 3px solid var(--main-color);
+}
+
+.gradient-btn {
+  font-size: 1.8rem;
+  padding: 1rem;
+  border-radius: 3rem;
+  background: linear-gradient(
+      270deg,
+      #DF8908 10%,
+      #ff1d15 100%
+  );
+
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  color: white;
+  border: none;
+  text-wrap: nowraps;
+}
+
+.gradient-btn:hover {
+  transform: scale(1.05);
+}
+/* -------- */
+
+a {
+  text-decoration: none;
+  /* color: rgb(44, 97, 210); */
+  color: #fff;
+}
+
+h1 {
+  text-align: left;
+  margin-top: 70px;
+}
+
+
+h2 {
+  /* color: rgb(235, 232, 91); */
+  color: #e0895a;
+  font-family: Fascinate;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 30px;
+}
+
+.composer {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+textarea {
+  width: 100%;
+  height: 70px;
+  padding: 10px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+#chat {
+  max-width: 800px;
+  margin: auto;
+}
+
+.message,
+.reply {
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.box {
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 520px;
+  background: white;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.actions,
+.reply-actions {
+  margin-left: 50px;
+  margin-bottom: 10px;
+}
+
+/* .reply {
+  margin-left: 60px;
+}
+
+.reply.other .box {
+  background: purple;
+  color: white;
+}
+
+.reply.owner .box {
+  background: white;
+  border: 1px solid #ccc;
+} */
+
+/* ===== REPLIES ===== */
+.reply {
+  display: flex;
+  justify-content: flex-end;   /* PUSH TO RIGHT */
+  margin-top: 8px;
+}
+
+.reply .avatar {
+  order: 2;
+  margin-left: 10px;
+  margin-right: 0;
+}
+
+.reply .box {
+  order: 1;
+  max-width: 480px;
+  text-align: left;
+}
+
+/* Purple replies (non-owner) */
+.reply.other .box {
+ background: purple;
+  color: white;
+}
+
+/* White replies (original poster replying) */
+.reply.owner .box {
+  background: white;
+  color: black;
+  border: 1px solid #ccc;
+}
+
+/* Reply buttons under reply, right-aligned */
+.reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.reply-actions button {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+/* ===== NEON GLOW COMMENT INPUT ===== */
+#commentInput {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+
+  font-size: 1rem;
+  color: #fff;
+  background: #0b0b12;
+
+  border-radius: 12px;
+  border: 2px solid #9b5cff;
+
+  outline: none;
+  resize: vertical;
+
+  /* Neon glow */
+  box-shadow:
+    0 0 10px rgba(155, 92, 255, 0.6),
+    0 0 25px rgba(155, 92, 255, 0.5),
+    0 0 45px rgba(155, 92, 255, 0.4),
+    inset 0 0 10px rgba(155, 92, 255, 0.3);
+
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Extra glow when typing or focused */
+#commentInput:focus {
+  border-color: #c77dff;
+  box-shadow:
+    0 0 15px rgba(199, 125, 255, 0.8),
+    0 0 35px rgba(199, 125, 255, 0.7),
+    0 0 60px rgba(199, 125, 255, 0.6),
+    inset 0 0 12px rgba(199, 125, 255, 0.4);
+}
+
+/* Placeholder glow consistency */
+#commentInput::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}

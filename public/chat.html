@@ -1,40 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Community Chat</title>
-  <link rel="stylesheet" href="/css/chat.css" />
+  <meta charset="UTF-8">
+  <title>Let’s Chat</title>
+  <link rel="stylesheet" href="./css/chat.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="css/gallery.css"> -->
 </head>
 <body>
 
+
+    <!-- HEADER / NAV -->
     <header class="header">
-        <a href="index.html" class="logo">
+      <a href="index.html" class="logo">
           Jackson <span>Family</span>
       </a>
-        
-        <i class="bx bx-menu" id="menu-icon"></i>
-    
-        
-        <nav class="navbar">
+
+      <i class="bx bx-menu" id="menu-icon"></i>
+
+      <nav class="navbar">
           <a href="index.html">Home</a>
           <a href="jacksons.html">About</a>
           <a href="blog.html">Blogs</a>
-          <a href="./gallery.html">Photos</a>
+          <a href="gallery.html">Photos</a>
           <a href="chat.html">Chat</a>
       </nav>
-    </header>
-  
+  </header>
 
-<h1>Let's Chat...</h1>
+<h1>Let’s Chat</h1>
 
-<div class="new-post">
-  <input id="postName" placeholder="Your name" />
-  <textarea id="postText" placeholder="Write a post..."></textarea>
-  <button class="btn" onclick="addPost()">Post</button>
+<div class="composer">
+  <h2>Hello Jacksons &nbsp ... &nbsp Add a comment below</h2>
+  <textarea id="commentInput" placeholder="Write something..."></textarea>
+  <button id="postBtn">Post</button>
 </div>
 
-<div id="posts"></div>
+<div id="chat"></div>
 
-<script src="/js/chat.js"></script>
+<script>
+  // TEMP login stub
+  if (!localStorage.getItem("username")) {
+    localStorage.setItem("username", prompt("Enter your name"));
+  }
+</script>
+
+<script src="js/chat.js"></script>
 </body>
 </html>
