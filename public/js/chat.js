@@ -83,8 +83,29 @@ async function editPost(id) {
   loadChat();
 }
 
+// async function deletePost(id) {
+//   await fetch(`/api/chat/${id}`, { method: "DELETE" });
+
+  
+//   loadChat();
+// }
+
 async function deletePost(id) {
-  await fetch(`/api/chat/${id}`, { method: "DELETE" });
+  const confirmed = confirm(
+    "Are you sure you want to delete this comment?\nThis action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const res = await fetch(`/api/chat/${id}`, {
+    method: "DELETE"
+  });
+
+  if (!res.ok) {
+    alert("Failed to delete comment.");
+    return;
+  }
+
   loadChat();
 }
 
@@ -117,10 +138,30 @@ async function editReply(postId, replyId) {
   loadChat();
 }
 
+// async function deleteReply(postId, replyId) {
+//   await fetch(`/api/chat/${postId}/reply/${replyId}`, {
+//     method: "DELETE"
+//   });
+
+//   loadChat();
+// }
+
 async function deleteReply(postId, replyId) {
-  await fetch(`/api/chat/${postId}/reply/${replyId}`, {
-    method: "DELETE"
-  });
+  const confirmed = confirm(
+    "Are you sure you want to delete this reply?\nThis action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const res = await fetch(
+    `/api/chat/${postId}/reply/${replyId}`,
+    { method: "DELETE" }
+  );
+
+  if (!res.ok) {
+    alert("Failed to delete reply.");
+    return;
+  }
 
   loadChat();
 }

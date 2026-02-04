@@ -55,9 +55,23 @@ async function loadGallery() {
     div.querySelector("img").addEventListener("click", () => openModal(index));
 
     div.querySelector(".delete-btn").addEventListener("click", async () => {
-      await fetch(`/api/delete/${item.id}`, { method: "DELETE" });
+      const confirmed = confirm(
+          "Are you sure you want to delete this photo?\nThis action cannot be undone."
+      );
+  
+      if (!confirmed) return;
+  
+      const res = await fetch(`/api/delete/${item.id}`, {
+          method: "DELETE"
+      });
+  
+      if (!res.ok) {
+          alert("Failed to delete image.");
+          return;
+      }
+  
       loadGallery();
-    });
+  });
 
     div.querySelector(".edit-btn").addEventListener("click", async () => {
       const name = prompt("Edit name:", item.name);
