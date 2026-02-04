@@ -116,6 +116,7 @@ body{
     text-decoration: none;    /* Remove underline (if using <a>) */
     display: inline-block;    /* Allows padding/margin (if using <a>) */
     transition: background-color 0.3s; /* Smooth color change on hover */
+   
 }
 
 #logoutBtn:hover {

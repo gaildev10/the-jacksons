@@ -241,7 +241,7 @@ button {
 
 /* Purple replies (non-owner) */
 .reply.other .box {
- background: purple;
+ background: #9b5cff;
   color: white;
 }
 
