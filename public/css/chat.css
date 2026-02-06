@@ -176,11 +176,16 @@ button {
   margin: auto;
 }
 
+
+
+
 .message,
 .reply {
   display: flex;
   margin-bottom: 6px;
 }
+
+
 
 .avatar {
   width: 40px;
@@ -206,19 +211,7 @@ button {
   margin-bottom: 10px;
 }
 
-/* .reply {
-  margin-left: 60px;
-}
 
-.reply.other .box {
-  background: purple;
-  color: white;
-}
-
-.reply.owner .box {
-  background: white;
-  border: 1px solid #ccc;
-} */
 
 /* ===== REPLIES ===== */
 .reply {

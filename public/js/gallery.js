@@ -13,6 +13,8 @@ const uploadForm = document.getElementById("uploadForm");
 const modal = document.getElementById("imageModal");
 const modalImg = document.getElementById("modalImg");
 const closeModalBtn = document.getElementById("closeModal");
+const modalPrevBtn = document.getElementById("modalPrev");
+const modalNextBtn = document.getElementById("modalNext");
 
 const progressContainer = document.getElementById("progressContainer");
 const progressBar = document.getElementById("progressBar");
@@ -41,38 +43,43 @@ async function loadGallery() {
     imageSources.push(imgSrc);
 
     div.innerHTML = `
-    <img src="${imgSrc}" alt="">
-    <div class="image-info">
+      <img src="${imgSrc}" class="gallery-image" alt="">
+      <div class="image-info">
         <strong>${item.name || "Anonymous"}</strong><br>
         <span class="image-date">${date}</span>
         <p class="image-description">
-          ${item.description ? item.description : ""}
+          ${item.description || ""}
         </p>
-    </div>
-    <button class="edit-btn">Edit</button>
-    <button class="delete-btn">Delete</button>
-  `;
-    div.querySelector("img").addEventListener("click", () => openModal(index));
+      </div>
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
+    `;
 
+    // OPEN MODAL
+    div.querySelector(".gallery-image").addEventListener("click", () => {
+      openModal(index);
+    });
+
+    // DELETE
     div.querySelector(".delete-btn").addEventListener("click", async () => {
       const confirmed = confirm(
-          "Are you sure you want to delete this photo?\nThis action cannot be undone."
+        "Are you sure you want to delete this photo?\nThis action cannot be undone."
       );
-  
       if (!confirmed) return;
-  
-      const res = await fetch(`/api/delete/${item.id}`, {
-          method: "DELETE"
-      });
-  
-      if (!res.ok) {
-          alert("Failed to delete image.");
-          return;
-      }
-  
-      loadGallery();
-  });
 
+      const res = await fetch(`/api/delete/${item.id}`, {
+        method: "DELETE"
+      });
+
+      if (!res.ok) {
+        alert("Failed to delete image.");
+        return;
+      }
+
+      loadGallery();
+    });
+
+    // EDIT
     div.querySelector(".edit-btn").addEventListener("click", async () => {
       const name = prompt("Edit name:", item.name);
       const description = prompt("Edit description:", item.description);
@@ -91,15 +98,13 @@ async function loadGallery() {
   });
 }
 
-// ===== FORM SUBMIT (UPLOAD WITH PROGRESS) =====
+// ===== UPLOAD WITH PROGRESS =====
 uploadForm.addEventListener("submit", (e) => {
-  e.preventDefault(); // 🔥 REQUIRED
+  e.preventDefault();
 
-  const nameInput = document.getElementById("nameInput");
-  const descriptionInput = document.getElementById("descriptionInput");
   const fileInput = document.getElementById("imageInput");
-
   const file = fileInput.files[0];
+
   if (!file) {
     alert("Please choose an image.");
     return;
@@ -115,14 +120,13 @@ uploadForm.addEventListener("submit", (e) => {
 
   xhr.upload.onprogress = (e) => {
     if (e.lengthComputable) {
-      const percent = (e.loaded / e.total) * 100;
-      progressBar.style.width = percent + "%";
+      progressBar.style.width = (e.loaded / e.total) * 100 + "%";
     }
   };
 
   xhr.onload = () => {
     if (xhr.status === 200) {
-      uploadForm.reset(); // ✅ clears all inputs
+      uploadForm.reset();
       progressBar.style.width = "100%";
 
       setTimeout(() => {
@@ -158,9 +162,33 @@ function closeModal() {
 
 closeModalBtn.addEventListener("click", closeModal);
 
+// Prevent closing when clicking arrows or image
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeModal();
 });
+
+// ===== ARROW NAVIGATION =====
+modalNextBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  nextImage();
+});
+
+modalPrevBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  prevImage();
+});
+
+// ===== IMAGE NAV FUNCTIONS =====
+function nextImage() {
+  currentIndex = (currentIndex + 1) % imageSources.length;
+  modalImg.src = imageSources[currentIndex];
+}
+
+function prevImage() {
+  currentIndex =
+    (currentIndex - 1 + imageSources.length) % imageSources.length;
+  modalImg.src = imageSources[currentIndex];
+}
 
 // ===== SWIPE SUPPORT =====
 let startX = 0;
@@ -178,7 +206,7 @@ modal.addEventListener("touchend", (e) => {
   }
 });
 
-// ===== KEYBOARD =====
+// ===== KEYBOARD SUPPORT =====
 document.addEventListener("keydown", (e) => {
   if (!modal.classList.contains("show")) return;
 
@@ -186,17 +214,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") nextImage();
   if (e.key === "ArrowLeft") prevImage();
 });
-
-function nextImage() {
-  currentIndex = (currentIndex + 1) % imageSources.length;
-  modalImg.src = imageSources[currentIndex];
-}
-
-function prevImage() {
-  currentIndex =
-    (currentIndex - 1 + imageSources.length) % imageSources.length;
-  modalImg.src = imageSources[currentIndex];
-}
 
 // ===== INITIAL LOAD =====
 loadGallery();
